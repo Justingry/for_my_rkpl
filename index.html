@@ -1,11 +1,116 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Moment — Justin &amp; Keysha</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    
+  <!-- LAYAR 1: Pilih Profil (Justin / Keysha) -->
+  <main id="screen-select" class="screen screen--login">
+    <div class="login-wrapper">
+      <h1 class="login-title">
+        HAI, LOGIN DULU YUK<br />
+        SAYANG
+      </h1>
+
+      <div class="profile-card">
+        <button type="button" class="profile-btn" data-user="justin">
+          JUSTIN
+        </button>
+        <button type="button" class="profile-btn" data-user="keysha">
+          KEYSHA
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- LAYAR 2: Input Tanggal Jadian (Password) -->
+  <main id="screen-password" class="screen screen--login hidden">
+    <div class="login-wrapper">
+      <h1 class="login-title">
+        KITA JADIAN TANGGAL<br />
+        BERAPA HAYOO
+      </h1>
+
+      <form id="password-form" class="password-form" autocomplete="off">
+        <div class="input-group">
+          <input
+            id="password-input"
+            type="password"
+            class="date-input"
+            placeholder="DD\MM\YYYY"
+            required
+          />
+          <button
+            type="button"
+            id="toggle-password-btn"
+            class="toggle-password-btn"
+            aria-label="Lihat atau sembunyikan password"
+          >
+            <!-- Ikon Mata Terbuka -->
+            <svg id="icon-eye-open" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <!-- Ikon Mata Tertutup -->
+            <svg id="icon-eye-closed" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+              <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+              <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+              <line x1="2" y1="2" x2="22" y2="22" />
+            </svg>
+          </button>
+        </div>
+
+        <p id="login-error" class="login-error" role="alert"></p>
+
+        <div class="password-actions">
+          <button type="submit" id="login-submit-btn" class="submit-btn">
+            MASUK
+          </button>
+          <button type="button" id="back-to-select-btn" class="back-link">
+            ← Ganti akun (<span id="selected-user-label">Justin</span>)
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- LAYAR 3: Halaman Utama (Akan diisi Our Moment, Kalender, Our Fav Song di tahap berikutnya) -->
+  <div id="screen-app" class="app-shell hidden">
+    <header class="navbar">
+      <div class="navbar-brand">J 💜💙 K</div>
+      <nav class="navbar-links">
+        <button type="button" class="nav-link active">Our Moment</button>
+        <button type="button" class="nav-link">Kalender 2025–2026</button>
+        <button type="button" class="nav-link">Our Fav Song</button>
+      </nav>
+      <div class="navbar-user">
+        <span id="active-user-badge" class="user-badge">Justin</span>
+        <button type="button" id="logout-btn" class="logout-btn">Keluar</button>
+      </div>
+    </header>
+
+    <section class="welcome-placeholder">
+      <h2>Selamat datang, <span id="welcome-user-name">Justin</span>!</h2>
+      <p>
+        Login ke Supabase sudah berhasil terhubung. Halaman
+        <strong>Our Moment</strong>, <strong>Kalender 2025–2026</strong>, dan
+        <strong>Our Fav Song</strong> siap kita bangun di langkah berikutnya.
+      </p>
+    </section>
+  </div>
+
+  <!-- Supabase JS Client (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
 </body>
 </html>
