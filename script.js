@@ -2,7 +2,7 @@
 // 1. KONFIGURASI SUPABASE
 // =======================================================
 const SUPABASE_URL = "https://qqvkbkvsezlxzcdivgpk.supabase.co";
-// Ganti teks di bawah ini dengan Publishable Key (sb_publishable_...) yang tadi kamu salin
+// Ganti teks di bawah ini dengan Publishable Key (sb_publishable_...) kamu
 const SUPABASE_KEY = "sb_publishable_K1wp6jjK1JLdjrb0OF_y4Q_TioaaufX";
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -41,16 +41,33 @@ const activeUserBadge = document.getElementById("active-user-badge");
 const welcomeUserName = document.getElementById("welcome-user-name");
 const logoutBtn = document.getElementById("logout-btn");
 
+const navLinks = document.querySelectorAll(".nav-link");
+const tabPanels = {
+  moment: document.getElementById("tab-moment"),
+  kalender: document.getElementById("tab-kalender"),
+  song: document.getElementById("tab-song"),
+};
+
 let selectedProfileKey = null;
 
 // =======================================================
-// 3. NAVIGASI LAYAR LOGIN & APLIKASI
+// 3. NAVIGASI LAYAR LOGIN, TAB & APLIKASI
 // =======================================================
 function showScreen(target) {
   screenSelect.classList.add("hidden");
   screenPassword.classList.add("hidden");
   screenApp.classList.add("hidden");
   target.classList.remove("hidden");
+}
+
+function switchTab(tabKey) {
+  navLinks.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.tab === tabKey);
+  });
+
+  Object.entries(tabPanels).forEach(([key, panel]) => {
+    panel.classList.toggle("hidden", key !== tabKey);
+  });
 }
 
 function resetPasswordVisibility() {
@@ -70,12 +87,20 @@ function enterApp(user) {
   const displayName = getDisplayNameFromEmail(user.email);
   activeUserBadge.textContent = displayName;
   welcomeUserName.textContent = displayName;
+  switchTab("moment");
   showScreen(screenApp);
 }
 
 // =======================================================
 // 4. EVENT HANDLER
 // =======================================================
+// Pindah tab navbar (Our Moment / Kalender / Our Fav Song)
+navLinks.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    switchTab(btn.dataset.tab);
+  });
+});
+
 // Toggle ikon mata untuk lihat / sembunyikan password
 togglePasswordBtn.addEventListener("click", () => {
   const isHidden = passwordInput.type === "password";
