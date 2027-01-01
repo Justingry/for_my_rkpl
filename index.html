@@ -84,29 +84,60 @@
     </div>
   </main>
 
-  <!-- LAYAR 3: Halaman Utama (Akan diisi Our Moment, Kalender, Our Fav Song di tahap berikutnya) -->
+  <!-- LAYAR 3: Aplikasi Utama -->
   <div id="screen-app" class="app-shell hidden">
     <header class="navbar">
-      <div class="navbar-brand">J 💜💙 K</div>
-      <nav class="navbar-links">
-        <button type="button" class="nav-link active">Our Moment</button>
-        <button type="button" class="nav-link">Kalender 2025–2026</button>
-        <button type="button" class="nav-link">Our Fav Song</button>
+      <div class="navbar-brand">J 💙💜 K</div>
+
+      <nav class="navbar-links" aria-label="Navigasi utama">
+        <button type="button" class="nav-link active" data-tab="moment">
+          <span>Our Moment</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="kalender">
+          <span>Kalender</span>
+        </button>
+        <button type="button" class="nav-link" data-tab="song">
+          <span>Our Fav Song</span>
+        </button>
       </nav>
+
       <div class="navbar-user">
         <span id="active-user-badge" class="user-badge">Justin</span>
         <button type="button" id="logout-btn" class="logout-btn">Keluar</button>
       </div>
     </header>
 
-    <section class="welcome-placeholder">
-      <h2>Selamat datang, <span id="welcome-user-name">Justin</span>!</h2>
-      <p>
-        Login ke Supabase sudah berhasil terhubung. Halaman
-        <strong>Our Moment</strong>, <strong>Kalender 2025–2026</strong>, dan
-        <strong>Our Fav Song</strong> siap kita bangun di langkah berikutnya.
-      </p>
-    </section>
+    <main class="app-content">
+      <section id="tab-moment" class="tab-panel">
+        <div class="welcome-placeholder">
+          <h2>Our Moment</h2>
+          <p>
+            Selamat datang, <strong id="welcome-user-name">Justin</strong>!
+            Halaman kolase kenangan utama siap kita isi di langkah berikutnya.
+          </p>
+        </div>
+      </section>
+
+      <section id="tab-kalender" class="tab-panel hidden">
+        <div class="welcome-placeholder">
+          <h2>Kalender 2025–2026</h2>
+          <p>
+            Halaman arsip kalender kenangan ala Story Instagram siap kita bangun
+            setelah ini.
+          </p>
+        </div>
+      </section>
+
+      <section id="tab-song" class="tab-panel hidden">
+        <div class="welcome-placeholder">
+          <h2>Our Fav Song</h2>
+          <p>
+            Halaman lagu favorit dan musik video editan kalian siap kita bangun
+            setelah ini.
+          </p>
+        </div>
+      </section>
+    </main>
   </div>
 
   <!-- Supabase JS Client (CDN) -->
